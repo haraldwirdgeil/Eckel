@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  ::selection { background: #137a6e; color: #fff; }
+</style>
+</helmet>
+
+<div style="font-family: 'Figtree', sans-serif; color: #16302c; background: #ffffff; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;">
+
+  <!-- ===== HEADER ===== -->
+  <header style="position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid #e7efed;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px;">
+      <a href="Index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit;">
+        <span style="display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #137a6e;"><svg width="24" height="24" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="13" r="3.8" fill="#fff" stroke="none"></circle><path d="M9 33 L40 28 a4 4 0 0 1 4.5 3.2 L46 38"></path><path d="M27 30.5 L27 47 M19 49 L36 49"></path></svg></span>
+        <span style="display: flex; flex-direction: column; line-height: 1.15;">
+          <span style="font-family: 'Newsreader', serif; font-size: 19px; font-weight: 600; letter-spacing: -0.01em;">Zahnärzte Eckel</span>
+          <span style="font-size: 12px; color: #5b6f6b; letter-spacing: 0.04em; text-transform: uppercase;">Dresden-Laubegast</span>
+        </span>
+      </a>
+
+      <nav style="display: flex; align-items: center; gap: 30px;">
+        <sc-for list="{{ navLinks }}" as="link" hint-placeholder-count="4">
+          <a href="{{ link.href }}" style="display: none; text-decoration: none; color: #2b423e; font-size: 15px; font-weight: 500;" class="desk-nav">{{ link.label }}</a>
+        </sc-for>
+        <a href="Index.html#kontakt" style="display: none; background: #137a6e; color: #fff; padding: 11px 20px; border-radius: 100px; text-decoration: none; font-size: 15px; font-weight: 600; box-shadow: 0 4px 14px rgba(19,122,110,0.28);" class="desk-cta" style-hover="background:#0f655b;">Termin anfragen</a>
+        <button onClick="{{ toggleMenu }}" aria-label="Menü" style="display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #d9e6e3; border-radius: 12px; background: #fff; cursor: pointer; padding: 0;" class="burger">
+          <span style="display: block; width: 18px; height: 2px; background: #16302c; box-shadow: 0 -6px 0 #16302c, 0 6px 0 #16302c;"></span>
+        </button>
+      </nav>
+    </div>
+
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="border-top: 1px solid #e7efed; background: #fff; padding: 10px 28px 18px;">
+        <sc-for list="{{ navLinks }}" as="link" hint-placeholder-count="4">
+          <a href="{{ link.href }}" onClick="{{ closeMenu }}" style="display: block; padding: 13px 4px; text-decoration: none; color: #2b423e; font-size: 16px; font-weight: 500; border-bottom: 1px solid #f0f5f4;">{{ link.label }}</a>
+        </sc-for>
+        <a href="Index.html#kontakt" onClick="{{ closeMenu }}" style="display: block; text-align: center; margin-top: 14px; background: #137a6e; color: #fff; padding: 13px; border-radius: 100px; text-decoration: none; font-weight: 600;">Termin anfragen</a>
+      </div>
+    </sc-if>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section style="position: relative; background: linear-gradient(180deg, #eef5f3 0%, #f6faf9 100%); overflow: hidden;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 30px 28px 0;">
+      <a href="Index.html" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #5b6f6b; font-size: 14.5px; font-weight: 500;" style-hover="color:#137a6e;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        Zurück zur Startseite
+      </a>
+    </div>
+    <div style="max-width: 1200px; margin: 0 auto; padding: 40px 28px 80px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 60px; align-items: center;" class="hero-grid">
+      <div style="animation: fadeUp 0.7s ease both;">
+        <div style="display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #d9e6e3; padding: 7px 14px; border-radius: 100px; font-size: 13px; font-weight: 600; color: #137a6e; letter-spacing: 0.02em;">
+          <span style="width: 7px; height: 7px; border-radius: 50%; background: #2bb39c; box-shadow: 0 0 0 3px rgba(43,179,156,0.2);"></span>
+          Unsere Praxis-Technik
+        </div>
+        <h1 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 52px; line-height: 1.08; letter-spacing: -0.02em; margin: 22px 0 0; color: #122723;">Technik, die <span style="color: #137a6e; font-style: italic;">schont</span> – und präzise behandelt.</h1>
+        <p style="font-size: 19px; color: #475c58; max-width: 480px; margin: 22px 0 0;">Moderne Geräte ermöglichen schonende, präzise und gut planbare Behandlungen. So sehen Sie Diagnose und Ergebnis transparent mit – und sparen oft Zeit und Strahlung.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px;">
+          <a href="Index.html#kontakt" style="background: #137a6e; color: #fff; padding: 15px 28px; border-radius: 100px; text-decoration: none; font-weight: 600; font-size: 16px; box-shadow: 0 8px 22px rgba(19,122,110,0.28);" style-hover="background:#0f655b;">Beratungstermin anfragen</a>
+        </div>
+      </div>
+      <div style="position: relative; animation: fadeUp 0.9s ease both;">
+        <div style="position: relative; border-radius: 26px; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(19,60,54,0.35); aspect-ratio: 4/5;">
+          <img src="https://www.zahnarzt-eckel.de/wpx/wp-content/uploads/2014/12/DSC_8699-1024x684.jpg" alt="Behandlungsraum mit moderner Technik" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TECHNIK-LISTE ===== -->
+  <section style="max-width: 1200px; margin: 0 auto; padding: 96px 28px 40px;">
+    <div style="max-width: 640px;">
+      <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #137a6e;">Ausstattung</div>
+      <h2 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 40px; line-height: 1.12; letter-spacing: -0.02em; margin: 14px 0 0; color: #122723;">Womit wir arbeiten</h2>
+      <p style="font-size: 18px; color: #475c58; margin: 18px 0 0;">Jede Technologie in unserer Praxis dient einem Ziel: Ihre Behandlung so angenehm, sicher und nachvollziehbar wie möglich zu machen.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 48px;" class="tech-grid">
+      <sc-for list="{{ tech }}" as="t" hint-placeholder-count="6">
+        <div style="background: #fff; border: 1px solid #e7efed; border-radius: 22px; padding: 30px; box-shadow: 0 1px 2px rgba(19,60,54,0.04);" style-hover="box-shadow:0 22px 40px -22px rgba(19,60,54,0.28);">
+          <span style="display: grid; place-items: center; width: 54px; height: 54px; border-radius: 15px; background: #eaf3f1; color: #137a6e;">{{ t.icon }}</span>
+          <h3 style="font-family: 'Newsreader', serif; font-weight: 600; font-size: 23px; margin: 22px 0 0; color: #122723;">{{ t.title }}</h3>
+          <p style="font-size: 15.5px; color: #51655f; margin: 11px 0 0;">{{ t.text }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ===== VORTEILE BAND ===== -->
+  <section style="background: #122723; color: #eaf3f1; margin-top: 70px;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 80px 28px;">
+      <div style="text-align: center; max-width: 620px; margin: 0 auto;">
+        <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #6fd3c0;">Ihr Vorteil</div>
+        <h2 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 38px; line-height: 1.12; letter-spacing: -0.02em; margin: 14px 0 0; color: #fff;">Was das für Sie bedeutet</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 50px;" class="benefits-grid">
+        <sc-for list="{{ benefits }}" as="b" hint-placeholder-count="4">
+          <div style="text-align: center;">
+            <div style="font-family: 'Newsreader', serif; font-size: 44px; font-weight: 600; color: #6fd3c0; line-height: 1;">{{ b.stat }}</div>
+            <div style="font-weight: 600; font-size: 16px; color: #fff; margin-top: 12px;">{{ b.title }}</div>
+            <p style="font-size: 14.5px; color: #9fc2bb; margin: 8px 0 0;">{{ b.text }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section style="background: #f6faf9;">
+    <div style="max-width: 760px; margin: 0 auto; padding: 84px 28px; text-align: center;">
+      <h2 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 36px; line-height: 1.14; letter-spacing: -0.02em; margin: 0; color: #122723;">Lernen Sie unsere Technik persönlich kennen</h2>
+      <p style="font-size: 18px; color: #475c58; margin: 16px 0 30px;">Gern zeigen wir Ihnen unsere Geräte und erklären, was bei Ihrer Behandlung zum Einsatz kommt.</p>
+      <a href="Index.html#kontakt" style="display: inline-block; background: #137a6e; color: #fff; padding: 15px 30px; border-radius: 100px; text-decoration: none; font-weight: 600; font-size: 16px; box-shadow: 0 8px 22px rgba(19,122,110,0.28);" style-hover="background:#0f655b;">Termin anfragen</a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer style="background: #0f211d; color: #9fc2bb;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 56px 28px 40px;">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px; padding-bottom: 34px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+        <div style="display: flex; align-items: center; gap: 13px;">
+          <span style="display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #137a6e;"><svg width="25" height="25" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="13" r="3.8" fill="#fff" stroke="none"></circle><path d="M9 33 L40 28 a4 4 0 0 1 4.5 3.2 L46 38"></path><path d="M27 30.5 L27 47 M19 49 L36 49"></path></svg></span>
+          <div style="line-height: 1.2;"><div style="font-family: 'Newsreader', serif; font-size: 19px; color: #fff;">Zahnärzte Eckel</div><div style="font-size: 13px;">Manuela & Christian Eckel</div></div>
+        </div>
+        <nav style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center;">
+          <sc-for list="{{ navLinks }}" as="link" hint-placeholder-count="4">
+            <a href="{{ link.href }}" style="text-decoration: none; color: #cfe4df; font-size: 15px;">{{ link.label }}</a>
+          </sc-for>
+        </nav>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 26px; font-size: 13px; line-height: 1.7;">
+        <div>© 2026 Zahnärzte Manuela und Christian Eckel · Tauernstr. 37, 01279 Dresden · Tel. 0351 25185-33 und -34</div>
+        <a href="Datenschutz.html" style="color: #9fc2bb; text-decoration: underline; white-space: nowrap;">Datenschutz & Impressum</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { menuOpen: false };
+  toggleMenu = () => this.setState(s => ({ menuOpen: !s.menuOpen }));
+  closeMenu = () => this.setState({ menuOpen: false });
+
+  componentDidMount() {
+    const css = `
+      @media (min-width: 861px){ .desk-nav{display:inline!important;} .desk-cta{display:inline-block!important;} .burger{display:none!important;} }
+      @media (max-width: 980px){ .tech-grid{grid-template-columns:repeat(2,1fr)!important;} .benefits-grid{grid-template-columns:repeat(2,1fr)!important;} }
+      @media (max-width: 860px){ .hero-grid{grid-template-columns:1fr!important;} }
+      @media (max-width: 600px){ .tech-grid{grid-template-columns:1fr!important;} h1{font-size:40px!important;} }
+    `;
+    const tag = document.createElement('style');
+    tag.textContent = css;
+    document.head.appendChild(tag);
+  }
+
+  renderVals() {
+    const h = React.createElement;
+    // build each icon as a real React <svg> with <path> children parsed from a "d|d|..." string
+    const ic = (paths) => h('svg', { width: 26, height: 26, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.9, strokeLinecap: 'round', strokeLinejoin: 'round' },
+      ...paths.map((d, i) => h('path', { key: i, d })));
+    const icC = (paths, circles) => h('svg', { width: 26, height: 26, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.9, strokeLinecap: 'round', strokeLinejoin: 'round' },
+      ...circles.map((c, i) => h('circle', { key: 'c'+i, cx: c[0], cy: c[1], r: c[2] })),
+      ...paths.map((d, i) => h('path', { key: 'p'+i, d })));
+    return {
+      menuOpen: this.state.menuOpen,
+      toggleMenu: this.toggleMenu,
+      closeMenu: this.closeMenu,
+      navLinks: [
+        { label: "Die Praxis", href: "Index.html#praxis" },
+        { label: "Ärzte und Team", href: "Index.html#team" },
+        { label: "Technik", href: "Technik.html" },
+        { label: "Impressionen", href: "Index.html#impressionen" },
+        { label: "Kontakt", href: "Index.html#kontakt" }
+      ],
+      tech: [
+        { icon: icC(['M3 9h18', 'M9 21V9', 'M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'], []), title: "Digitales Röntgen", text: "Strahlungsarme digitale Aufnahmen – das Bild ist sofort am Bildschirm und reduziert die Strahlenbelastung gegenüber Filmröntgen deutlich." },
+        { icon: icC(['M12 3v2', 'M12 19v2', 'M3 12h2', 'M19 12h2', 'M5.6 5.6l1.4 1.4', 'M17 17l1.4 1.4', 'M18.4 5.6 17 7', 'M7 17l-1.4 1.4'], [[12,12,3]]), title: "Intraoral-Kamera", text: "Hochauflösende Bilder aus Ihrem Mund auf dem Monitor. So sehen Sie selbst, worüber wir sprechen – Diagnosen werden transparent und verständlich." },
+        { icon: icC(['M9 18V5l12-2v13'], [[6,18,3],[18,16,3]]), title: "Digitale Fototechnik", text: "Für hochästhetischen Zahnersatz und Veneers planen wir das Ergebnis mit digitaler Fototechnik – Farbe und Form werden exakt abgestimmt." },
+        { icon: ic(['M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z']), title: "Schonende Behandlung", text: "Moderne Instrumente und Techniken ermöglichen substanzschonende, präzise Eingriffe – für mehr Komfort und schnellere Heilung." },
+        { icon: icC(['M12 7v5l3 3'], [[12,12,9]]), title: "Effiziente Abläufe", text: "Vernetzte Geräte und digitale Dokumentation sorgen für kurze Wartezeiten und reibungslose, gut planbare Termine." },
+        { icon: ic(['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z', 'm9 12 2 2 4-4']), title: "Hygiene & Sicherheit", text: "Geprüfte Sterilisations- und Hygieneprozesse nach aktuellen Standards – für Ihre Sicherheit bei jeder Behandlung." }
+      ],
+      benefits: [
+        { stat: "↓", title: "Weniger Strahlung", text: "Digitales Röntgen statt Filmaufnahmen." },
+        { stat: "100%", title: "Transparent", text: "Sie sehen Befund und Ergebnis live mit." },
+        { stat: "↑", title: "Mehr Präzision", text: "Genaue Diagnose und Planung." },
+        { stat: "↓", title: "Kürzere Wege", text: "Digitale, gut planbare Abläufe." }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

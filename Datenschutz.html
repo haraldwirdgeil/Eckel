@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; }
+  ::selection { background: #137a6e; color: #fff; }
+</style>
+</helmet>
+
+<div style="font-family: 'Figtree', sans-serif; color: #16302c; background: #ffffff; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden;">
+
+  <!-- ===== HEADER ===== -->
+  <header style="position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid #e7efed;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px;">
+      <a href="Index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit;">
+        <span style="display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #137a6e;"><svg width="24" height="24" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="13" r="3.8" fill="#fff" stroke="none"></circle><path d="M9 33 L40 28 a4 4 0 0 1 4.5 3.2 L46 38"></path><path d="M27 30.5 L27 47 M19 49 L36 49"></path></svg></span>
+        <span style="display: flex; flex-direction: column; line-height: 1.15;">
+          <span style="font-family: 'Newsreader', serif; font-size: 19px; font-weight: 600; letter-spacing: -0.01em;">Zahnärzte Eckel</span>
+          <span style="font-size: 12px; color: #5b6f6b; letter-spacing: 0.04em; text-transform: uppercase;">Dresden-Laubegast</span>
+        </span>
+      </a>
+      <a href="Index.html#kontakt" style="background: #137a6e; color: #fff; padding: 11px 20px; border-radius: 100px; text-decoration: none; font-size: 15px; font-weight: 600; box-shadow: 0 4px 14px rgba(19,122,110,0.28);" style-hover="background:#0f655b;">Termin anfragen</a>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section style="background: linear-gradient(180deg, #eef5f3 0%, #f6faf9 100%);">
+    <div style="max-width: 840px; margin: 0 auto; padding: 30px 28px 0;">
+      <a href="Index.html" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #5b6f6b; font-size: 14.5px; font-weight: 500;" style-hover="color:#137a6e;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+        Zurück zur Startseite
+      </a>
+    </div>
+    <div style="max-width: 840px; margin: 0 auto; padding: 34px 28px 56px;">
+      <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #137a6e;">Rechtliches</div>
+      <h1 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 46px; line-height: 1.1; letter-spacing: -0.02em; margin: 14px 0 0; color: #122723;">Datenschutz & Impressum</h1>
+      <p style="font-size: 18px; color: #475c58; margin: 16px 0 0; max-width: 600px;">Der Schutz Ihrer persönlichen Daten ist uns wichtig. Hier erfahren Sie, welche Daten wir erheben, wie wir sie verwenden und welche Rechte Ihnen zustehen.</p>
+    </div>
+  </section>
+
+  <!-- ===== TOC ===== -->
+  <section style="max-width: 840px; margin: 0 auto; padding: 44px 28px 0;">
+    <nav style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <sc-for list="{{ toc }}" as="t">
+        <a href="{{ t.href }}" style="display: inline-block; background: #f1f7f5; border: 1px solid #e0ece9; color: #2b423e; padding: 9px 16px; border-radius: 100px; text-decoration: none; font-size: 14px; font-weight: 500;" style-hover="border-color:#137a6e; color:#137a6e;">{{ t.label }}</a>
+      </sc-for>
+    </nav>
+  </section>
+
+  <!-- ===== IMPRESSUM ===== -->
+  <section id="impressum" style="max-width: 840px; margin: 0 auto; padding: 64px 28px 0; scroll-margin-top: 90px;">
+    <h2 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 32px; letter-spacing: -0.01em; margin: 0; color: #122723;">Impressum</h2>
+    <div style="height: 3px; width: 48px; background: #137a6e; border-radius: 3px; margin: 16px 0 26px;"></div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;" class="imp-grid">
+      <div style="background: #f6faf9; border: 1px solid #e7efed; border-radius: 18px; padding: 24px;">
+        <h3 style="font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #137a6e; margin: 0 0 12px;">Anbieter</h3>
+        <p style="margin: 0; font-size: 16px; color: #2b423e;">Zahnarztpraxis Manuela und Christian Eckel<br>Tauernstraße 37<br>01279 Dresden</p>
+        <p style="margin: 16px 0 0; font-size: 16px; color: #2b423e;">Telefon: 0351 25185-33 und -34<br>E-Mail: praxis@zahnarzt-eckel.de</p>
+      </div>
+      <div style="background: #f6faf9; border: 1px solid #e7efed; border-radius: 18px; padding: 24px;">
+        <h3 style="font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #137a6e; margin: 0 0 12px;">Berufsrechtliche Angaben</h3>
+        <p style="margin: 0; font-size: 15.5px; color: #51655f;">Berufsbezeichnung: Zahnärztin / Zahnarzt (verliehen in der Bundesrepublik Deutschland)<br><br>Zuständige Kammer: Zahnärztekammer Sachsen<br>Aufsichtsbehörde: Kassenzahnärztliche Vereinigung Sachsen<br><br>Berufsrechtliche Regelungen: Heilberufekammergesetz (SächsHKaG), Berufsordnung der Zahnärztekammer Sachsen – einsehbar unter zahnaerzte-in-sachsen.de</p>
+      </div>
+    </div>
+    <p style="font-size: 14px; color: #6b7d78; margin: 20px 0 0;">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: Manuela und Christian Eckel, Anschrift wie oben.</p>
+  </section>
+
+  <!-- ===== DATENSCHUTZ ===== -->
+  <section id="datenschutz" style="max-width: 840px; margin: 0 auto; padding: 70px 28px 0; scroll-margin-top: 90px;">
+    <h2 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 32px; letter-spacing: -0.01em; margin: 0; color: #122723;">Datenschutzerklärung</h2>
+    <div style="height: 3px; width: 48px; background: #137a6e; border-radius: 3px; margin: 16px 0 8px;"></div>
+
+    <sc-for list="{{ sections }}" as="s">
+      <div id="{{ s.id }}" style="padding-top: 38px; scroll-margin-top: 90px;">
+        <h3 style="font-size: 21px; font-weight: 700; color: #122723; margin: 0 0 12px; letter-spacing: -0.01em;">{{ s.title }}</h3>
+        <sc-for list="{{ s.paras }}" as="p">
+          <p style="font-size: 16px; color: #475c58; margin: 0 0 14px;">{{ p }}</p>
+        </sc-for>
+      </div>
+    </sc-for>
+
+    <p style="font-size: 14px; color: #6b7d78; margin: 40px 0 0; padding-top: 24px; border-top: 1px solid #e7efed;">Stand dieser Datenschutzerklärung: Juni 2026. Hinweis: Dies ist eine sorgfältig erstellte Vorlage. Bitte vor Veröffentlichung rechtlich prüfen lassen und an die tatsächlich eingesetzten Dienste anpassen.</p>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer style="background: #0f211d; color: #9fc2bb; margin-top: 80px;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 56px 28px 40px;">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px; padding-bottom: 34px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+        <div style="display: flex; align-items: center; gap: 13px;">
+          <span style="display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #137a6e;"><svg width="25" height="25" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="13" r="3.8" fill="#fff" stroke="none"></circle><path d="M9 33 L40 28 a4 4 0 0 1 4.5 3.2 L46 38"></path><path d="M27 30.5 L27 47 M19 49 L36 49"></path></svg></span>
+          <div style="line-height: 1.2;"><div style="font-family: 'Newsreader', serif; font-size: 19px; color: #fff;">Zahnärzte Eckel</div><div style="font-size: 13px;">Manuela & Christian Eckel</div></div>
+        </div>
+        <nav style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center;">
+          <a href="Index.html#praxis" style="text-decoration: none; color: #cfe4df; font-size: 15px;">Die Praxis</a>
+          <a href="Technik.html" style="text-decoration: none; color: #cfe4df; font-size: 15px;">Technik</a>
+          <a href="Index.html#kontakt" style="text-decoration: none; color: #cfe4df; font-size: 15px;">Kontakt</a>
+        </nav>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 26px; font-size: 13px; line-height: 1.7;">
+        <div>© 2026 Zahnärzte Manuela und Christian Eckel · Tauernstr. 37, 01279 Dresden · Tel. 0351 25185-33 und -34</div>
+        <a href="Datenschutz.html" style="color: #fff; text-decoration: underline; white-space: nowrap;">Datenschutz & Impressum</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      toc: [
+        { label: "Impressum", href: "#impressum" },
+        { label: "Verantwortliche Stelle", href: "#verantwortlich" },
+        { label: "Welche Daten", href: "#daten" },
+        { label: "Ihre Rechte", href: "#rechte" },
+        { label: "Server-Daten", href: "#server" },
+        { label: "Cookies & Einwilligung", href: "#cookies" },
+        { label: "Kontaktformular", href: "#kontakt" },
+        { label: "Google Maps", href: "#karten" },
+        { label: "Patientendaten", href: "#patienten" }
+      ],
+      sections: [
+        {
+          id: "verantwortlich",
+          title: "1. Verantwortliche Stelle",
+          paras: [
+            "Verantwortlich für die Datenverarbeitung auf dieser Website ist die Zahnarztpraxis Manuela und Christian Eckel, Tauernstraße 37, 01279 Dresden, Telefon 0351 25185-33, E-Mail praxis@zahnarzt-eckel.de.",
+            "Die verantwortliche Stelle entscheidet allein oder gemeinsam mit anderen über die Zwecke und Mittel der Verarbeitung von personenbezogenen Daten (z. B. Namen, Kontaktdaten o. Ä.)."
+          ]
+        },
+        {
+          id: "daten",
+          title: "2. Welche personenbezogenen Daten wir erheben",
+          paras: [
+            "Personenbezogene Daten sind alle Daten, die auf Sie persönlich beziehbar sind. Wir erheben Daten von Interessenten und Patientinnen und Patienten unserer Praxis sowie von weiteren Personen, die mit unserer Praxis in Kontakt stehen (z. B. Bevollmächtigte oder Erziehungsberechtigte von Patienten).",
+            "Im Einzelnen verarbeiten wir: persönliche Angaben (z. B. Vor- und Nachname, Adresse, Geburtsdatum und -ort, E-Mail-Adresse, Telefonnummer, Versicherungsstatus) sowie technische Nutzungsdaten beim Besuch unserer Website (z. B. IP-Adresse, verwendetes Endgerät und Browser, Datum und Uhrzeit des Zugriffs).",
+            "Angaben zu Kindern erheben wir nur dann, wenn diese durch die Erziehungsberechtigten in unserer Praxis als Patient vorgestellt werden. Eine Übermittlung an Dritte erfolgt nur, soweit dies zur Behandlung und Abrechnung erforderlich oder gesetzlich vorgeschrieben ist (siehe Ziffer 8)."
+          ]
+        },
+        {
+          id: "rechte",
+          title: "3. Ihre Rechte als betroffene Person",
+          paras: [
+            "Sie haben jederzeit das Recht auf unentgeltliche Auskunft über Ihre gespeicherten personenbezogenen Daten, deren Herkunft und Empfänger und den Zweck der Datenverarbeitung sowie ein Recht auf Berichtigung oder Löschung dieser Daten.",
+            "Ihnen stehen zudem das Recht auf Einschränkung der Verarbeitung, ein Widerspruchsrecht sowie das Recht auf Datenübertragbarkeit zu. Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen.",
+            "Im Falle datenschutzrechtlicher Verstöße steht Ihnen ein Beschwerderecht bei der zuständigen Aufsichtsbehörde zu – in Sachsen ist dies der Sächsische Datenschutzbeauftragte, Devrientstraße 1, 01067 Dresden."
+          ]
+        },
+        {
+          id: "server",
+          title: "4. Server-Log-Dateien",
+          paras: [
+            "Beim Besuch dieser Website erhebt der Provider automatisch Informationen in sogenannten Server-Log-Dateien, die Ihr Browser übermittelt. Dazu gehören: IP-Adresse, Datum und Uhrzeit der Anfrage, Zeitzonendifferenz zur Greenwich Mean Time (GMT), Inhalt der Anforderung (konkrete Seite), Zugriffsstatus bzw. HTTP-Statuscode, jeweils übertragene Datenmenge, die Website, von der die Anforderung kommt, Browsertyp und -version, Betriebssystem sowie Sprache der Browsersoftware.",
+            "Diese Daten werden nicht bestimmten Personen zugeordnet und dienen ausschließlich der technisch fehlerfreien Darstellung, der Stabilität und der Sicherheit der Website. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse)."
+          ]
+        },
+        {
+          id: "cookies",
+          title: "5. Cookies und Einwilligung",
+          paras: [
+            "Diese Website verwendet ausschließlich technisch notwendige Cookies, die für den Betrieb der Seite erforderlich sind (z. B. zur Speicherung von Sitzungs-Informationen). Diese werden auf Grundlage von § 25 Abs. 2 TTDSG bzw. Art. 6 Abs. 1 lit. f DSGVO gesetzt und benötigen keine gesonderte Einwilligung.",
+            "Cookies sind kleine Textdateien, die Ihr Browser speichert; sie können keine Programme ausführen oder Viren übertragen. Sie können Ihren Browser so einstellen, dass Sie über das Setzen von Cookies informiert werden, Cookies nur im Einzelfall erlauben oder generell ausschließen. Bei der Deaktivierung von Cookies kann die Funktionalität dieser Website eingeschränkt sein.",
+            "Inhalte von Drittanbietern (Google Maps, siehe Ziffer 7) werden erst geladen, wenn Sie die entsprechende Seite aufrufen. Ein darüber hinausgehendes Tracking oder Webanalyse-Dienste wie Google Analytics setzen wir auf dieser Website nicht ein."
+          ]
+        },
+        {
+          id: "kontakt",
+          title: "6. Kontaktformular und Terminanfrage",
+          paras: [
+            "Wenn Sie uns über das Kontaktformular eine Anfrage zukommen lassen, werden Ihre Angaben aus dem Formular inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert.",
+            "Die Verarbeitung dieser Daten erfolgt auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) bzw. zur Durchführung vorvertraglicher Maßnahmen (Art. 6 Abs. 1 lit. b DSGVO). Sie können diese Einwilligung jederzeit widerrufen. Die Daten verbleiben bei uns, bis Sie uns zur Löschung auffordern oder der Zweck entfällt."
+          ]
+        },
+        {
+          id: "karten",
+          title: "7. Google Maps",
+          paras: [
+            "Diese Website nutzt zur Darstellung des Praxisstandorts und der Anfahrt den Kartendienst Google Maps der Google Ireland Limited. Beim Aufruf einer Seite mit eingebundener Karte wird eine Verbindung zu Servern von Google hergestellt; dabei kann Ihre IP-Adresse an Google übermittelt werden.",
+            "Die Nutzung von Google Maps erfolgt im Interesse einer ansprechenden Darstellung unseres Angebots und einer leichten Auffindbarkeit der Praxis (Art. 6 Abs. 1 lit. f DSGVO). Weitere Informationen zum Umgang mit Nutzerdaten finden Sie in der Datenschutzerklärung von Google unter policies.google.com/privacy."
+          ]
+        },
+        {
+          id: "patienten",
+          title: "8. Behandlungs- und Patientendaten",
+          paras: [
+            "Im Rahmen der zahnärztlichen Behandlung erheben und verarbeiten wir die zur Behandlung erforderlichen personenbezogenen Daten und Gesundheitsdaten. Rechtsgrundlage hierfür sind Art. 9 Abs. 2 lit. h DSGVO in Verbindung mit § 22 BDSG sowie die gesetzlichen Aufbewahrungspflichten.",
+            "Diese Daten werden vertraulich behandelt, unterliegen der ärztlichen Schweigepflicht und werden nur an Dritte (z. B. Labore, Kassenzahnärztliche Vereinigung, Abrechnungsstellen) weitergegeben, soweit dies für die Behandlung und Abrechnung erforderlich oder gesetzlich vorgeschrieben ist.",
+            "Die Aufbewahrung der Behandlungsdokumentation erfolgt entsprechend den gesetzlichen Vorgaben, in der Regel für mindestens zehn Jahre nach Abschluss der Behandlung."
+          ]
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
